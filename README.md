@@ -6,6 +6,15 @@ healthcare messaging demo that runs entirely on a laptop on top of both.
 > All data is synthetic. No real patients, names or medical records appear anywhere in this project.
 > This is a research prototype, not medical software.
 
+Tested on Windows 11 with Docker Desktop 4.103.0 and Python 3.10.9.
+
+## What I found so far
+- Both emulators passed a basic create, use and delete check for 12 services (SQS, SNS, DynamoDB, EventBridge, Step Functions, Lambda, Bedrock, API Gateway, CloudWatch Logs, Secrets Manager and Cognito).
+- Neither emulator runs a real AI model. Bedrock calls work, but only return placeholder text.
+- The rule-based urgency rating scored 98% on generated messages and 88% on a separate set of 24 messages, where 3 were rated less urgent than they should be.
+
+Details are in [Service Check Summary](reports/Service%20Check%20Summary.pdf) and [Triage Results Summary](reports/Triage%20Results%20Summary.pdf).
+
 ## The demo application, by stage
 | Stage | What it adds | AWS services | Status |
 |---|---|---|---|
@@ -19,19 +28,32 @@ healthcare messaging demo that runs entirely on a laptop on top of both.
 The same code runs on both emulators. One word, `floci` or `aws-emulator`, selects which.
 
 ## Quick start (Windows, PowerShell)
-Requires Docker Desktop (engine running) and Python 3.10 or newer.
+Requires Docker Desktop (engine running) and Python 3.10 or newer. The setup guides explain each step:
+[Floci Setup Guide](docs/Floci%20Setup%20Guide.pdf) and [AWS Emulator Setup Guide](docs/AWS%20Emulator%20Setup%20Guide.pdf).
 
 ```powershell
+# 1. Python environment
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-cd docker\floci; docker compose up -d; cd ..\..                      # Floci, see docs/Floci Setup Guide.pdf
-cd docker\aws-emulator; docker build -t aws-emulator .; cd ..\..    # AWS Emulator, see docs/AWS Emulator Setup Guide.pdf
+# 2. Start Floci
+cd docker\floci
+docker compose up -d
+cd ..\..
 
-.\.venv\Scripts\python.exe src\run_stage1_intake.py floci 50                # or aws-emulator
-.\.venv\Scripts\python.exe src\run_stage2_triage.py floci rule 100          # backends: rule | bedrock
-.\.venv\Scripts\python.exe src\service_check.py                     # which services work on each emulator
-.\.venv\Scripts\python.exe -m pytest                                 # tests run on each emulator that is running
+# 3. Build and start the AWS Emulator
+cd docker\aws-emulator
+docker build -t aws-emulator .
+cd ..\..
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.aws\emulator"
+docker run -d --rm --name aws-emulator -e EMULATOR_TELEMETRY=off --memory=2g --memory-swap=2g `
+  -p "127.0.0.1:9297:9297" -v "$env:USERPROFILE\.aws\emulator:/home/emulator/.aws/emulator" aws-emulator -p 9297
+
+# 4. Run the stages, the service check and the tests
+.\.venv\Scripts\python.exe src\run_stage1_intake.py floci 50          # or aws-emulator
+.\.venv\Scripts\python.exe src\run_stage2_triage.py floci rule 100    # backends: rule | bedrock
+.\.venv\Scripts\python.exe src\service_check.py                       # which services work on each emulator
+.\.venv\Scripts\python.exe -m pytest                                  # runs on each emulator that is running
 ```
 
 ## Layout
