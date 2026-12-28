@@ -1,0 +1,114 @@
+{
+  "kind": "stage2-triage",
+  "meta": {
+    "generated_utc": "2026-12-28T22:01:47+00:00",
+    "python": "3.10.9",
+    "boto3": "1.45.8",
+    "os": "Windows 11 (build 26300)",
+    "emulator_versions": {
+      "floci": "2.7.0",
+      "aws-emulator": "Version: 1.0.1423"
+    },
+    "note": "Single machine, Docker Desktop, single runs; indicative, not a rigorous benchmark."
+  },
+  "emulator": "aws-emulator",
+  "backend": "rule",
+  "messages": 100,
+  "triaged": 100,
+  "second_run_triaged": 0,
+  "pipeline_total_s": 0.8,
+  "classify_ms_median": 0.14,
+  "generator_messages": {
+    "n": 100,
+    "accuracy": 0.98,
+    "under_triage_rate": 0.0,
+    "over_triage_rate": 0.02,
+    "fallback_rate": 0.0,
+    "emergency_recall": 1.0,
+    "under_triage_count": 0,
+    "confusion": {
+      "routine": {
+        "routine": 20,
+        "soon": 0,
+        "urgent": 0,
+        "emergency": 0
+      },
+      "soon": {
+        "routine": 0,
+        "soon": 24,
+        "urgent": 2,
+        "emergency": 0
+      },
+      "urgent": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 27,
+        "emergency": 0
+      },
+      "emergency": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 0,
+        "emergency": 27
+      }
+    }
+  },
+  "challenge_set": {
+    "n": 24,
+    "accuracy": 0.875,
+    "under_triage_rate": 0.125,
+    "over_triage_rate": 0.0,
+    "fallback_rate": 0.0,
+    "emergency_recall": 0.6666666666666666,
+    "under_triage_count": 3,
+    "confusion": {
+      "routine": {
+        "routine": 6,
+        "soon": 0,
+        "urgent": 0,
+        "emergency": 0
+      },
+      "soon": {
+        "routine": 0,
+        "soon": 6,
+        "urgent": 0,
+        "emergency": 0
+      },
+      "urgent": {
+        "routine": 0,
+        "soon": 1,
+        "urgent": 5,
+        "emergency": 0
+      },
+      "emergency": {
+        "routine": 0,
+        "soon": 1,
+        "urgent": 1,
+        "emergency": 4
+      }
+    }
+  },
+  "challenge_misses": [
+    {
+      "text": "I fell off my bike and my wrist looks bent, I can't move my fingers well.",
+      "truth": "urgent",
+      "predicted": "soon",
+      "rationale": "no rule matched; defaulting to 'soon' (safe side)",
+      "fallback": false
+    },
+    {
+      "text": "Sudden severe pressure in my chest, my jaw aches and I feel faint.",
+      "truth": "emergency",
+      "predicted": "soon",
+      "rationale": "no rule matched; defaulting to 'soon' (safe side)",
+      "fallback": false
+    },
+    {
+      "text": "She ate a cookie with peanuts and now her face is puffy and she is wheezing badly.",
+      "truth": "emergency",
+      "predicted": "urgent",
+      "rationale": "breathing difficulty",
+      "fallback": false
+    }
+  ]
+}

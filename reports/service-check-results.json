@@ -1,0 +1,159 @@
+{
+  "kind": "service-check",
+  "meta": {
+    "generated_utc": "2026-12-28T22:01:23+00:00",
+    "python": "3.10.9",
+    "boto3": "1.45.8",
+    "os": "Windows 11 (build 26300)",
+    "emulator_versions": {
+      "floci": "2.7.0",
+      "aws-emulator": "Version: 1.0.1423"
+    },
+    "note": "Single machine, Docker Desktop, single runs; indicative, not a rigorous benchmark."
+  },
+  "legend": "One short create/use/delete flow per service. PASS = all steps worked, PARTIAL = some steps worked, FAIL = first step failed.",
+  "services": [
+    "SQS",
+    "SNS",
+    "DynamoDB",
+    "EventBridge",
+    "Step Functions",
+    "Lambda",
+    "Bedrock (control)",
+    "Bedrock Runtime",
+    "API Gateway",
+    "CloudWatch Logs",
+    "Secrets Manager",
+    "Cognito"
+  ],
+  "emulators": [
+    "floci",
+    "aws-emulator"
+  ],
+  "results": {
+    "floci": {
+      "SQS": {
+        "status": "PASS",
+        "detail": "3/3 steps",
+        "seconds": 0.4
+      },
+      "SNS": {
+        "status": "PASS",
+        "detail": "2/2 steps",
+        "seconds": 0.12
+      },
+      "DynamoDB": {
+        "status": "PASS",
+        "detail": "4/4 steps; table_active_s=0.0",
+        "seconds": 0.24
+      },
+      "EventBridge": {
+        "status": "PASS",
+        "detail": "3/3 steps",
+        "seconds": 0.21
+      },
+      "Step Functions": {
+        "status": "PASS",
+        "detail": "3/3 steps",
+        "seconds": 0.16
+      },
+      "Lambda": {
+        "status": "PASS",
+        "detail": "3/3 steps; function_active_s=0.0",
+        "seconds": 1.79
+      },
+      "Bedrock (control)": {
+        "status": "PASS",
+        "detail": "1/1 steps",
+        "seconds": 0.03
+      },
+      "Bedrock Runtime": {
+        "status": "PASS",
+        "detail": "1/1 steps; reply=Floci stub response for model=anthropic.claude-3-haiku-20240307-v1:0",
+        "seconds": 0.04
+      },
+      "API Gateway": {
+        "status": "PASS",
+        "detail": "2/2 steps",
+        "seconds": 0.04
+      },
+      "CloudWatch Logs": {
+        "status": "PASS",
+        "detail": "3/3 steps",
+        "seconds": 0.18
+      },
+      "Secrets Manager": {
+        "status": "PASS",
+        "detail": "2/2 steps",
+        "seconds": 0.11
+      },
+      "Cognito": {
+        "status": "PASS",
+        "detail": "2/2 steps",
+        "seconds": 0.15
+      }
+    },
+    "aws-emulator": {
+      "SQS": {
+        "status": "PASS",
+        "detail": "3/3 steps",
+        "seconds": 0.04
+      },
+      "SNS": {
+        "status": "PASS",
+        "detail": "2/2 steps",
+        "seconds": 0.04
+      },
+      "DynamoDB": {
+        "status": "PASS",
+        "detail": "4/4 steps; table_active_s=2.1",
+        "seconds": 2.14
+      },
+      "EventBridge": {
+        "status": "PASS",
+        "detail": "3/3 steps",
+        "seconds": 0.08
+      },
+      "Step Functions": {
+        "status": "PASS",
+        "detail": "3/3 steps",
+        "seconds": 0.62
+      },
+      "Lambda": {
+        "status": "PASS",
+        "detail": "3/3 steps; function_active_s=0.5",
+        "seconds": 0.58
+      },
+      "Bedrock (control)": {
+        "status": "PASS",
+        "detail": "1/1 steps",
+        "seconds": 0.06
+      },
+      "Bedrock Runtime": {
+        "status": "PASS",
+        "detail": "1/1 steps; reply=No language model runs in this emulator. anthropic.claude-3-haiku-20240307-v1:0 generated no text for this request. The request carried 1 message(s) and 2 input token(s).",
+        "seconds": 0.08
+      },
+      "API Gateway": {
+        "status": "PASS",
+        "detail": "2/2 steps",
+        "seconds": 0.04
+      },
+      "CloudWatch Logs": {
+        "status": "PASS",
+        "detail": "3/3 steps",
+        "seconds": 0.03
+      },
+      "Secrets Manager": {
+        "status": "PASS",
+        "detail": "2/2 steps",
+        "seconds": 0.09
+      },
+      "Cognito": {
+        "status": "PASS",
+        "detail": "2/2 steps",
+        "seconds": 0.14
+      }
+    }
+  }
+}

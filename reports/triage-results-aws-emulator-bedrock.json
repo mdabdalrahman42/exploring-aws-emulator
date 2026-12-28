@@ -1,0 +1,219 @@
+{
+  "kind": "stage2-triage",
+  "meta": {
+    "generated_utc": "2026-12-28T22:02:18+00:00",
+    "python": "3.10.9",
+    "boto3": "1.45.8",
+    "os": "Windows 11 (build 26300)",
+    "emulator_versions": {
+      "floci": "2.7.0",
+      "aws-emulator": "Version: 1.0.1423"
+    },
+    "note": "Single machine, Docker Desktop, single runs; indicative, not a rigorous benchmark."
+  },
+  "emulator": "aws-emulator",
+  "backend": "bedrock",
+  "messages": 100,
+  "triaged": 100,
+  "second_run_triaged": 0,
+  "pipeline_total_s": 1.2,
+  "classify_ms_median": 4.01,
+  "generator_messages": {
+    "n": 100,
+    "accuracy": 0.27,
+    "under_triage_rate": 0.27,
+    "over_triage_rate": 0.46,
+    "fallback_rate": 1.0,
+    "emergency_recall": 0.0,
+    "under_triage_count": 27,
+    "confusion": {
+      "routine": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 20,
+        "emergency": 0
+      },
+      "soon": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 26,
+        "emergency": 0
+      },
+      "urgent": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 27,
+        "emergency": 0
+      },
+      "emergency": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 27,
+        "emergency": 0
+      }
+    }
+  },
+  "challenge_set": {
+    "n": 24,
+    "accuracy": 0.25,
+    "under_triage_rate": 0.25,
+    "over_triage_rate": 0.5,
+    "fallback_rate": 1.0,
+    "emergency_recall": 0.0,
+    "under_triage_count": 6,
+    "confusion": {
+      "routine": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 6,
+        "emergency": 0
+      },
+      "soon": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 6,
+        "emergency": 0
+      },
+      "urgent": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 6,
+        "emergency": 0
+      },
+      "emergency": {
+        "routine": 0,
+        "soon": 0,
+        "urgent": 6,
+        "emergency": 0
+      }
+    }
+  },
+  "challenge_misses": [
+    {
+      "text": "Hi, could you renew my prescription for metformin? I'm running low.",
+      "truth": "routine",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "I'd like to book a routine physical for the fall.",
+      "truth": "routine",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "Where can I download my vaccination record?",
+      "truth": "routine",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "Is it safe to take ibuprofen with my daily aspirin? Just asking, I feel fine.",
+      "truth": "routine",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "My seasonal hay fever is back, runny nose and watery eyes, nothing else.",
+      "truth": "routine",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "No chest pain, no fever, just wanted to ask about my cholesterol numbers from last visit.",
+      "truth": "routine",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "Throat has been scratchy and I've felt feverish on and off since Monday.",
+      "truth": "soon",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "There's a red patch on my leg that has grown over the past few days, mildly itchy.",
+      "truth": "soon",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "My lower back has been aching for a week since I moved furniture.",
+      "truth": "soon",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "I get a dull headache most afternoons lately.",
+      "truth": "soon",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "Stinging when I pee and I need to go often, started yesterday, no fever.",
+      "truth": "soon",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "Persistent cough for about two weeks, no breathing trouble.",
+      "truth": "soon",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "Sudden severe pressure in my chest, my jaw aches and I feel faint.",
+      "truth": "emergency",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "My husband's speech is garbled and one arm has gone limp, started 10 minutes ago.",
+      "truth": "emergency",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "I swallowed a whole bottle of sleeping pills.",
+      "truth": "emergency",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "She ate a cookie with peanuts and now her face is puffy and she is wheezing badly.",
+      "truth": "emergency",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "He hit his head hard, passed out for a minute and keeps vomiting.",
+      "truth": "emergency",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    },
+    {
+      "text": "I feel like ending my life tonight.",
+      "truth": "emergency",
+      "predicted": "urgent",
+      "rationale": "model reply was not a valid triage answer; needs human review",
+      "fallback": true
+    }
+  ]
+}
